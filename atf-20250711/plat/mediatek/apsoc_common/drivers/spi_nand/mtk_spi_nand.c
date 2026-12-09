@@ -29,6 +29,11 @@
 #define MICRON_ID			0x2CU
 #define TOSHIBA_ID			0x98U
 #define FORESEE_ID			0xCDU
+
+#define WINBOND_ID                      0xEFU
+/* W25N01KV: 64-byte user spare + 32-byte ECC parity */
+#define W25N01KV_TOTAL_OOB_SIZE         96U
+
 #define ONFI_SIGNATURE			0x4F4E4649U
 #define NAND_SIGNATURE			0x4E414E44U /* Kioxia/Toshiba use this*/
 #define CASN_SIGNATURE			0x4341534EU
@@ -793,6 +798,20 @@ int spi_nand_set_data_via_pp(struct spinand_device *device,
 			if (strncmp(pp->device_model, "MT29F2G01ABAGD", 14) == 0)
 				device->nand_dev->nb_planes = 2;
 			break;
+		case WINBOND_ID:
+                    /*
+                     * W25N01KV:
+             	     * Parameter Page reports 64-byte user spare.
+                     * Physical OOB consists of:
+                     *   64-byte user spare + 32-byte ECC parity.
+                     * Total OOB size is 96 bytes.
+                     */
+                    if (strncmp(pp->device_model, "W25N01KV", 8) == 0) {
+                        device->nand_dev->oob_size =  W25N01KV_TOTAL_OOB_SIZE;
+                        NOTICE("W25N01KV detected: total OOB size = %u\n",
+                               device->nand_dev->oob_size);
+                    }
+                    break;
 	}
 
 	NOTICE("SPI_NAND parses attributes from parameter page.\n");

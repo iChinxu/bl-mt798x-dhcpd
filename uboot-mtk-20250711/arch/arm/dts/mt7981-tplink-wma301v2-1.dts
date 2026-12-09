@@ -35,6 +35,29 @@
 		};
 	};
 
+	mtd-layout {
+		layout@0 {
+			label = "default";
+			// mtd layout for 128m nand firmware with nmbm enabled (ubi:112M)
+			mtdids = "nmbm0=nmbm0";
+			mtdparts = "nmbm0:1024k(bl2),1024k(u-boot-env),2048k(fip),512k(factory),512k(eeprom),2048k(stock-config),114688k(ubi)";
+		};
+
+		layout@1 {
+			label = "121M";
+			// mtd layout for 128m nand firmware
+			mtdids = "nmbm0=nmbm0";
+			mtdparts = "nmbm0:1024k(bl2),1024k(u-boot-env),2048k(fip),512k(factory),512k(eeprom),2048k(stock-config),123904k(ubi)";
+		};
+
+		layout@2 {
+			label = "256M";
+			// mtd layout for 256m nand firmware
+			mtdids = "nmbm0=nmbm0";
+			mtdparts = "nmbm0:1024k(bl2),1024k(u-boot-env),2048k(fip),512k(factory),512k(eeprom),2048k(stock-config),243712k(ubi)";
+		};
+	};
+
 	gpio-keys {
 		compatible = "gpio-keys";
 
@@ -124,10 +147,6 @@
 	status = "disabled";
 };
 
-&usbtphy {
-  status = "okay";
-};
-
-&xhci {
-  status = "okay";
+&uart0 {
+	status = "okay";
 };
